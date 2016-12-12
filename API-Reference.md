@@ -32,7 +32,7 @@ Name         |   Type      | Description
 BingMapsKey  | string      | The Bing Maps key for making the request.
 Culture      | string      | The culture to use for the request.
 UserMapView  | BoundingBox | The geographic region that corresponds to the current viewport.
-UserLocation | Coordinate  | The user�s current position.
+UserLocation | Coordinate  | The user's current position.
 UserIp       | string      | An Internet Protocol version 4 (IPv4) address.
 
 
