@@ -1,1 +1,5 @@
-Welcome to the BingMapsRESTToolkit wiki!
+Welcome to the Bing Maps REST Services Toolkit wiki!
+
+
+
+* [API Reference](API-Reference)
