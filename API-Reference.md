@@ -5,7 +5,7 @@ Table of contents
 * [Request Classes](#RequestClasses)
     - [BaseRestRequest Class](#BaseRestRequest) 
     - [BaseImageryRestRequest Class](#BaseImageryRestRequest) 
-	- [ElevationRequest Class](#ElevationRequest) 
+    - [ElevationRequest Class](#ElevationRequest) 
     - [GeocodeRequest Class](#GeocodeRequest) 
     - [ImageryMetadataRequest Class](#ImageryMetadataRequest) 
     - [ImageryRequest Class](#ImageryRequest) 
@@ -13,7 +13,7 @@ Table of contents
     - [RouteMajorRoadsRequest Class](#RouteMajorRoadsRequest) 
     - [RouteRequest Class](#RouteRequest) 
     - [TrafficRequest Class](#TrafficRequest) 
-* [CommonClasses](#CommonClasses) 
+* [Common Classes](#CommonClasses) 
     - [BoundingBox Class](#BoundingBox) 
     - [Coordinate Class](#Coordinate) 
     - [ImageryPushpin Class](#ImageryPushpin) 
@@ -36,6 +36,7 @@ Table of contents
     - [TrafficType Enumeration](#TrafficType) 
     - [TravelModeType Enumeration](#TravelModeType) 
 
+This documentation does not include the class definitions for the REST Response. These are documented in the Bing Maps MSDN documentation [here](https://msdn.microsoft.com/en-us/library/ff701707.aspx).
 
 <a name="ServiceManager"></a> ServiceManager Class
 ==================================================
@@ -47,8 +48,8 @@ Static Methods
 
 | Name                                                 | Return Type          | Description                                             |
 |------------------------------------------------------|----------------------|---------------------------------------------------------|
-| GetResponseAsync(BaseRestRequest request)            | Task&lt;Response&gt; | Processes a REST requests that returns data.            |
-| GetImageAsync(BaseImageryRestRequest imageryRequest) | Task&lt;Stream&gt;   | Processes a REST requests that returns an image stream. |
+| GetResponseAsync([BaseRestRequest](#BaseRestRequest) request)            | Task&lt;Response&gt; | Processes a REST requests that returns data.            |
+| GetImageAsync([BaseImageryRestRequest](#BaseImageryRestRequest) imageryRequest) | Task&lt;Stream&gt;   | Processes a REST requests that returns an image stream. |
 
 <a name="RequestClasses"></a> Request Classes
 ===============
@@ -71,8 +72,8 @@ An abstract class in which all REST service requests derive from.
 | BingMapsKey  | string      | The Bing Maps key for making the request.                       |
 | Culture      | string      | The culture to use for the request.                             |
 | UserIp       | string      | An Internet Protocol version 4 (IPv4) address.                  |
-| UserLocation | Coordinate  | The user’s current position.                                    |
-| UserMapView  | BoundingBox | The geographic region that corresponds to the current viewport. |
+| UserLocation | [Coordinate](#Coordinate)  | The user’s current position.                                    |
+| UserMapView  | [BoundingBox](#BoundingBox) | The geographic region that corresponds to the current viewport. |
 
 ### Constants
 
@@ -94,7 +95,7 @@ A request for elevation data. Inherits from the BaseRestRequest class.
 
 | Name                      | Return Type            | Description                                                                                                                                                                         |
 |---------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| GetElevationCoordinates() | List&lt;Coordinate&gt; | Gets a list of coordinates that are related to the returned index of the elevation data.                                                                                            |
+| GetElevationCoordinates() | List&lt;[Coordinate](#Coordinate)&gt; | Gets a list of coordinates that are related to the returned index of the elevation data.                                                                                            |
 | GetPointsAsString()       | string                 | Returns the Point information as a formatted string. Only the first 1024 points will be used. Example: `points=38.8895,77.0501,38.8877,-77.0472,38.8904,-77.0474,38.8896,77.0351` |
 | GetPostRequestUrl()       | string                 | Gets a URL for requesting elevation data for a POST request.                                                                                                                        |
 | GetRequestUrl()           | string                 | Gets a URL for requesting elevation data for a GET request.                                                                                                                         |
@@ -103,14 +104,14 @@ A request for elevation data. Inherits from the BaseRestRequest class.
 
 | Name           | Type                   | Description                                                                                                                                                                                                                                      |
 |----------------|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Bounds         | BoundingBox            | Specifies the rectangular area over which to provide elevation values.                                                                                                                                                                           |
+| Bounds         | [BoundingBox](#BoundingBox)            | Specifies the rectangular area over which to provide elevation values.                                                                                                                                                                           |
 | Col            | int                    | Specifies the number of columns to use to divide the bounding box area into a grid. The rows and columns that define the bounding box each count as two (2) of the rows and columns. Elevation values are returned for all vertices of the grid. |
 | GetGeoidOffset | bool                   | A boolean indicating if the offset from the geoid should be returned. Requires a list of points to be specified.                                                                                                                                 |
-| Height         | ElevationType          | Specifies which sea level model to use to calculate elevation.                                                                                                                                                                                   |
-| Points         | List&lt;Coordinate&gt; | A set of coordinates on the Earth to use in elevation calculations. The exact use of these points depends on the type of elevation request. Overrides the Bounds value if both are specified. The maximum number of points is 1024.              |
+| Height         | [ElevationType](#ElevationType)          | Specifies which sea level model to use to calculate elevation.                                                                                                                                                                                   |
+| Points         | List&lt;[Coordinate](#Coordinate)&gt; | A set of coordinates on the Earth to use in elevation calculations. The exact use of these points depends on the type of elevation request. Overrides the Bounds value if both are specified. The maximum number of points is 1024.              |
 | Row            | int                    | Specifies the number of rows to use to divide the bounding box area into a grid. The rows and columns that define the bounding box each count as two (2) of the rows and columns. Elevation values are returned for all vertices of the grid.    |
 | Samples        | int                    | Specifies the number of equally-spaced elevation values to provide along a polyline path. Used when Points value is set. Make = 1024                                                                                                             |
-| Bounds         | BoundingBox            | Specifies the rectangular area over which to provide elevation values.                                                                                                                                                                           |
+| Bounds         | [BoundingBox](#BoundingBox)            | Specifies the rectangular area over which to provide elevation values.                                                                                                                                                                           |
 
 <a name="GeocodeRequest"></a> GeocodeRequest Class
 --------------------
@@ -127,7 +128,7 @@ Geocodes a query to its coordinates. Inherits from the BaseRestRequest class.
 
 | Name                | Type          | Description                                                                                   |
 |---------------------|---------------|-----------------------------------------------------------------------------------------------|
-| Address             | SimpleAddress | The Address to geocode.                                                                       |
+| Address             | [SimpleAddress](#SimpleAddress) | The Address to geocode.                                                                       |
 | IncludeIso2         | bool          | When you specified the two-letter ISO country code is included for addresses in the response. |
 | IncludeNeighborhood | bool          | Specifies to include the neighborhood in the response when it is available.                   |
 | MaxResults          | int           | Specifies the maximum number of locations to return in the response.                          |
@@ -148,9 +149,9 @@ Requests imagery metadata information from Bing Maps. Inherits from the BaseRest
 
 | Name                    | Type        | Description                                                                                                                                         |
 |-------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| CenterPoint             | Coordinate  | Required when imagerySet is Birdseye or BirdseyeWithLabels. Optional for other imagery sets. The center point to use for the imagery metadata.      |
+| CenterPoint             | [Coordinate](#Coordinate)  | Required when imagerySet is Birdseye or BirdseyeWithLabels. Optional for other imagery sets. The center point to use for the imagery metadata.      |
 | GetBasicInfo            | bool        | Get only the basic metadata for an imagery set at a specific location. This URL does not return a map tile URL.                                     |
-| ImagerySet              | ImageryType | The type of imagery for which you are requesting metadata.                                                                                          |
+| ImagerySet              | [ImageryType](#ImageryType) | The type of imagery for which you are requesting metadata.                                                                                          |
 | IncludeImageryProviders | bool        | When you specified the two-letter ISO country code is included for addresses in the response.                                                       |
 | Orientation             | double      | The orientation of the viewport to use for the imagery metadata. This option only applies to Birdseye imagery.                                      |
 | UseHTTPS                | bool        | When set to true tile URL's will use HTTPS.                                                                                                         |
@@ -173,21 +174,21 @@ Requests an image from the REST imagery service. Inherits from the BaseImageryRe
 
 | Name            | Type                       | Description                                                                                                                                                                                                                                                                                                                                                                        |
 |-----------------|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| CenterPoint     | Coordinate                 | Required when imagerySet is Birdseye or BirdseyeWithLabels. Optional for other imagery sets. The center point to use for the imagery metadata.                                                                                                                                                                                                                                     |
+| CenterPoint     | [Coordinate](#Coordinate)                 | Required when imagerySet is Birdseye or BirdseyeWithLabels. Optional for other imagery sets. The center point to use for the imagery metadata.                                                                                                                                                                                                                                     |
 | DeclutterPins   | bool                       | Specifies whether to change the display of overlapping pushpins so that they display separately on a map.                                                                                                                                                                                                                                                                          |
-| EntityType      | EntityType                 | Indicates the type of entity that should be highlighted. The entity of this type that contains the centerPoint will be highlighted. Supported EntityTypes: CountryRegion, AdminDivision1, or PopulatedPlace.                                                                                                                                                                       |
-| Format          | ImageFormatType            | The image format to use for the static map.                                                                                                                                                                                                                                                                                                                                        |
+| EntityType      | [EntityType](#EntityType)                 | Indicates the type of entity that should be highlighted. The entity of this type that contains the centerPoint will be highlighted. Supported EntityTypes: CountryRegion, AdminDivision1, or PopulatedPlace.                                                                                                                                                                       |
+| Format          | [ImageFormatType](#ImageFormatType)            | The image format to use for the static map.                                                                                                                                                                                                                                                                                                                                        |
 | GetMetadata     | bool                       | Optional. Specifies whether to return metadata for the static map instead of the image. The static map metadata includes the size of the static map and the placement and size of the pushpins on the static map.                                                                                                                                                                  |
 | HighlightEntity | bool                       | Highlights a polygon for an entity.                                                                                                                                                                                                                                                                                                                                                |
-| ImagerySet      | ImageryType                | The type of imagery for which you are requesting metadata.                                                                                                                                                                                                                                                                                                                         |
-| MapArea         | BoundingBox                | Required when a center point or set of route points are not specified. The geographic area to display on the map.                                                                                                                                                                                                                                                                  |
+| ImagerySet      | [ImageryType](#ImageryType)                | The type of imagery for which you are requesting metadata.                                                                                                                                                                                                                                                                                                                         |
+| MapArea         | [BoundingBox](#BoundingBox)                | Required when a center point or set of route points are not specified. The geographic area to display on the map.                                                                                                                                                                                                                                                                  |
 | MapHeight       | int                        | The height of the map. Default is **350px**.                                                                                                                                                                                                                                                                                                                                       |
 | MapWidth        | int                        | The width of the map. Default is **350px**.                                                                                                                                                                                                                                                                                                                                        |
-| Pushpins        | List&lt;ImageryPushpin&gt; | List of pushpins to display on the map.                                                                                                                                                                                                                                                                                                                                            |
+| Pushpins        | List&lt;[ImageryPushpin](#ImageryPushpin)&gt; | List of pushpins to display on the map.                                                                                                                                                                                                                                                                                                                                            |
 | Query           | string                     | A query string that is used to determine the map location to display.                                                                                                                                                                                                                                                                                                              |
-| RouteOptions    | RouteOptions               | Options for calculating route.                                                                                                                                                                                                                                                                                                                                                     |
+| RouteOptions    | [RouteOptions](#RouteOptions)               | Options for calculating route.                                                                                                                                                                                                                                                                                                                                                     |
 | ShowTraffic     | bool                       | Specifies if the traffic flow layer should be displayed on the map or not. Default is **false**.                                                                                                                                                                                                                                                                                   |
-| Waypoints       | List&lt;SimpleWaypoint&gt; | Specifies two or more locations that define the route and that are in sequential order. A route is defined by a set of waypoints and viaWaypoints (intermediate locations that the route must pass through). You can have a maximum of 25 waypoints, and a maximum of 10 viaWaypoints between each set of waypoints. The start and end points of the route cannot be viaWaypoints. |
+| Waypoints       | List&lt;[SimpleWaypoint](#SimpleWaypoint)&gt; | Specifies two or more locations that define the route and that are in sequential order. A route is defined by a set of waypoints and viaWaypoints (intermediate locations that the route must pass through). You can have a maximum of 25 waypoints, and a maximum of 10 viaWaypoints between each set of waypoints. The start and end points of the route cannot be viaWaypoints. |
 | ZoomLevel       | int                        | The level of zoom to display.                                                                                                                                                                                                                                                                                                                                                      |
 
 <a name="ReverseGeocodeRequest"></a> ReverseGeocodeRequest Class
@@ -205,10 +206,10 @@ Requests a that converts a coordinate into a location such as an address. Inheri
 
 | Name                | Type                   | Description                                                                                                                                                                                                                          |
 |---------------------|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| IncludeEntityTypes  | List&lt;EntityType&gt; | Specifies the entity types that you want to return in the response. Only the types you specify will be returned. If the point cannot be mapped to the entity types you specify, no location information is returned in the response. |
+| IncludeEntityTypes  | List&lt;[EntityType](#EntityType)&gt; | Specifies the entity types that you want to return in the response. Only the types you specify will be returned. If the point cannot be mapped to the entity types you specify, no location information is returned in the response. |
 | IncludeIso2         | bool                   | When you specified the two-letter ISO country code is included for addresses in the response.                                                                                                                                        |
 | IncludeNeighborhood | bool                   | Specifies to include the neighborhood in the response when it is available.                                                                                                                                                          |
-| Point               | Coordinate             | A central coordinate to perform the nearby search.                                                                                                                                                                                   |
+| Point               | [Coordinate](#Coordinate)             | A central coordinate to perform the nearby search.                                                                                                                                                                                   |
 
 <a name="RouteMajorRoadsRequest"></a> RouteMajorRoadsRequest Class
 ----------------------------
@@ -225,10 +226,10 @@ Requests routes from a location to major nearby roads. Inherits from the BaseRes
 
 | Name                | Type                           | Description                                                                                                                                                        |
 |---------------------|--------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Destination         | SimpleWaypoint                 | Specifies the final location for all the routes. A destination can be specified as a Point, a landmark, or an address.                                             |
-| DistanceUnits       | DistanceUnitType               | The units to use for distance.                                                                                                                                     |
+| Destination         | [SimpleWaypoint](#SimpleWaypoint)                 | Specifies the final location for all the routes. A destination can be specified as a Point, a landmark, or an address.                                             |
+| DistanceUnits       | [DistanceUnitType](#DistanceUnitType)               | The units to use for distance.                                                                                                                                     |
 | ExcludeInstructions | bool                           | Specifies to return only starting points for each major route in the response. When this option is not specified, detailed directions for each route are returned. |
-| RouteAttributes     | List&lt;RouteAttributeType&gt; | Specifies to include or exclude parts of the routes response.                                                                                                      |
+| RouteAttributes     | List&lt;[RouteAttributeType](#RouteAttributeType)&gt; | Specifies to include or exclude parts of the routes response.                                                                                                      |
 
 <a name="RouteRequest"></a> RouteRequest Class
 ------------------
@@ -245,8 +246,8 @@ A request that calculates routes between waypoints. Inherits from the BaseRestRe
 
 | Name         | Type                       | Description                                                                                                                                                                                                                                                                                                                                                                        |
 |--------------|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| RouteOptions | RouteOptions               | Options to use when calculate route.                                                                                                                                                                                                                                                                                                                                               |
-| Waypoints    | List&lt;SimpleWaypoint&gt; | Specifies two or more locations that define the route and that are in sequential order. A route is defined by a set of waypoints and viaWaypoints (intermediate locations that the route must pass through). You can have a maximum of 25 waypoints, and a maximum of 10 viaWaypoints between each set of waypoints. The start and end points of the route cannot be viaWaypoints. |
+| RouteOptions | [RouteOptions](#RouteOptions)               | Options to use when calculate route.                                                                                                                                                                                                                                                                                                                                               |
+| Waypoints    | List&lt;[SimpleWaypoint](#SimpleWaypoint)&gt; | Specifies two or more locations that define the route and that are in sequential order. A route is defined by a set of waypoints and viaWaypoints (intermediate locations that the route must pass through). You can have a maximum of 25 waypoints, and a maximum of 10 viaWaypoints between each set of waypoints. The start and end points of the route cannot be viaWaypoints. |
 
 <a name="TrafficRequest"></a> TrafficRequest Class
 --------------------
@@ -264,7 +265,7 @@ Requests traffic information. Inherits from the BaseRestRequest class.
 | Name                 | Type                     | Description                                                                                                                                                                                                                                                                                        |
 |----------------------|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | IncludeLocationCodes | bool                     | Specifies whether to include traffic location codes in the response. Traffic location codes provide traffic incident information for pre-defined road segments. A subscription is typically required to be able to interpret these codes for a geographical area or country. Default is **false**. |
-| MapArea              | BoundingBox              | Specifies the area to search for traffic incident information. A rectangular area specified as a bounding box. The size of the area can be a maximum of 500 km x 500 km.                                                                                                                           |
+| MapArea              | [BoundingBox](#BoundingBox)              | Specifies the area to search for traffic incident information. A rectangular area specified as a bounding box. The size of the area can be a maximum of 500 km x 500 km.                                                                                                                           |
 | Severity             | List&lt;SeverityType&gt; | Specifies severity level of traffic incidents to return. The default is to return traffic incidents for all severity levels.                                                                                                                                                                       |
 | TrafficType          | List&lt;TrafficType&gt;  | Specifies the type of traffic incidents to return.                                                                                                                                                                                                                                                 |
 
@@ -278,16 +279,16 @@ Requests traffic information. Inherits from the BaseRestRequest class.
 
 | Name       | Return Type | Description |
 |------------|-------------|-------------|
-| ToString() | string      |             |
+| ToString() | string      | Returns a string in the format `SouthLatitude,WestLongitude,NorthLatitude,EastLongitude` |
 
 ### Properties
 
 | Name          | Type   | Description |
 |---------------|--------|-------------|
-| EastLongitude | double |             |
-| NorthLatitude | double |             |
-| SouthLatitude | double |             |
-| WestLongitude | double |             |
+| EastLongitude | double | The eastern most longitude value. |
+| NorthLatitude | double | The northern most latitude value. |
+| SouthLatitude | double | The southern most latitude value. |
+| WestLongitude | double | The western most longitude value. |
 
 <a name="Coordinate"></a> Coordinate Class
 ----------------
@@ -324,7 +325,7 @@ Pushpin defination for Bing Maps REST imagery service as documented [here](https
 |-----------|------------|----------------------------------------|
 | IconStyle | int        | The icon style to use for the pushpin. |
 | Label     | string     | Label to display on top of pushpin.    |
-| Location  | Coordinate | Coordinate to display pushpin.         |
+| Location  | [Coordinate](#Coordinate) | Coordinate to display pushpin.         |
 
 <a name="PointCompression"></a> PointCompression Class
 ----------------------
@@ -341,8 +342,8 @@ These algorithms come from the following documentation:
 
 | Name                                                            | Return Type | Description                                                                                                                                                                                                                                                                                                                   |
 |-----------------------------------------------------------------|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Encode(List&lt;Coordinate&gt; points)                           | string      | Compresses a list of coordinates into a string. Based on: [http://msdn.microsoft.com/en-us/library/jj158958.aspx](http://msdn.microsoft.com/en-us/library/jj158958.aspx)                                                                                                                |
-| TryDecode(string value, out List&lt;Coordinate&gt; parsedValue) | bool        | Decodes a collection of coordinates from a compressed string. Returns a boolean indicating if the algorithm was able to decode the compressed coordinates or not. Based on: [http://msdn.microsoft.com/en-us/library/dn306801.aspx](http://msdn.microsoft.com/en-us/library/dn306801.aspx) |
+| Encode(List&lt;[Coordinate](#Coordinate)&gt; points)                           | string      | Compresses a list of coordinates into a string. Based on: [http://msdn.microsoft.com/en-us/library/jj158958.aspx](http://msdn.microsoft.com/en-us/library/jj158958.aspx)                                                                                                                |
+| TryDecode(string value, out List&lt;[Coordinate](#Coordinate)&gt; parsedValue) | bool        | Decodes a collection of coordinates from a compressed string. Returns a boolean indicating if the algorithm was able to decode the compressed coordinates or not. Based on: [http://msdn.microsoft.com/en-us/library/dn306801.aspx](http://msdn.microsoft.com/en-us/library/dn306801.aspx) |
 
 <a name="RouteOptions"></a> RouteOptions Class
 ------------------
@@ -353,17 +354,17 @@ A class that defines the options that can to use when calculating a route.
 
 | Name                    | Type                           | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 |-------------------------|--------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Avoid                   | List&lt;AvoidType&gt;          | Specifies the road types to minimize or avoid when a route is created for the driving travel mode.                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Avoid                   | List&lt;[AvoidType](#AvoidType)&gt;          | Specifies the road types to minimize or avoid when a route is created for the driving travel mode.                                                                                                                                                                                                                                                                                                                                                                                                  |
 | DateTime                | DateTime                       | The dateTime parameter identifies the desired time to be used when calculating a route. This is supported by driving and transit routes. When calculating, driving routes the route optimization type should be TimeWithTraffic. The route time will be used as the departure time. When calculating transit routes timeType can be specified.                                                                                                                                                      |
 | DistanceBeforeFirstTurn | int                            | Specifies the distance before the first turn is allowed in the route. This option only applies to the driving travel mode. An integer distance specified in meters. Use this parameter to make sure that the moving vehicle has enough distance to make the first turn.                                                                                                                                                                                                                             |
-| DistanceUnits           | DistanceUnitType               | The units to use for distance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| DistanceUnits           | [DistanceUnitType](#DistanceUnitType)               | The units to use for distance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | Heading                 | int                            | Specifies the initial heading for the route. An integer value between 0 and 359 that represents degrees from north where north is 0 degrees and the heading is specified clockwise from north.                                                                                                                                                                                                                                                                                                      |
 | MaxSolutions            | int                            | Specifies the maximum number of transit or driving routes to return. An interger between 1 and 3. This parameter is available for the Driving and Transit travel modes for routes between two waypoints. This parameter does not support routes with more than two waypoints. For driving routes, you must not set the avoid and distanceBeforeFirstTurn parameters. The maxSolutions parameter is supported for routes in the United States, Canada, Mexico, United Kingdom, Australia, and India. |
-| Optimize                | RouteOptimizationType          | Specifies what parameters to use to optimize the route.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| RouteAttributes         | List&lt;RouteAttributeType&gt; | Specifies to include or exclude parts of the routes response.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| TimeType                | RouteTimeType                  | Specifies how to interpret the date and transit time value that is specified by the dateTime parameter.                                                                                                                                                                                                                                                                                                                                                                                             |
+| Optimize                | [RouteOptimizationType](#RouteOptimizationType)          | Specifies what parameters to use to optimize the route.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| RouteAttributes         | List&lt;[RouteAttributeType](#RouteAttributeType)&gt; | Specifies to include or exclude parts of the routes response.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| TimeType                | [RouteTimeType](#RouteTimeType)                  | Specifies how to interpret the date and transit time value that is specified by the dateTime parameter.                                                                                                                                                                                                                                                                                                                                                                                             |
 | Tolerances              | List&lt;double&gt;             | Specifies a series of tolerance values. Each value produces a subset of points that approximates the route that is described by the full set of points. This parameter is only valid when the routePathOutput parameter is set to Points. You can specify a maximum of seven (7) tolerance values.                                                                                                                                                                                                  |
-| TravelMode              | TravelModeType                 | The mode of travel for the route. Default: Driving.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| TravelMode              | [TravelModeType](#TravelModeType)                 | The mode of travel for the route. Default: Driving.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 <a name="SimpleAddress"></a> SimpleAddress Class
 -------------------
@@ -389,18 +390,18 @@ A simple waypoint class that can be used to calculate a route.
 
 > SimpleWaypoint()
 
-> SimpleWaypoint(Coordinate coordinate)
+> SimpleWaypoint([Coordinate](#Coordinate) coordinate)
 
 > SimpleWaypoint(string address)
 
-> SimpleWaypoint(Coordinate coordinate, string address)
+> SimpleWaypoint([Coordinate](#Coordinate) coordinate, string address)
 
 ### Properties
 
 | Name       | Type       | Description                                                                                                |
 |------------|------------|------------------------------------------------------------------------------------------------------------|
 | Address    | string     | The address query for the waypoint.                                                                        |
-| Coordinate | Coordinate | The coordinate of the waypoint. When specified this will be used instead of the Address value in requests. |
+| Coordinate | [Coordinate](#Coordinate) | The coordinate of the waypoint. When specified this will be used instead of the Address value in requests. |
 | IsViaPoint | bool       | A bool indicating whether the waypoint is a via point.                                                     |
 
 <a name="Enumerations"></a> Enumerations
