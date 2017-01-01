@@ -50,7 +50,7 @@ There are two options for adding the Bing Maps REST toolkit to your project.
 
 **Use the NuGet Package**
 
-The Bing Maps REST Services Toolkit is available as a [NuGet package](https://www.nuget.org/packages/BingMapsRESTToolkit). If using Visual Studio, open the nuget package manager, select the Browse tab and search for "Bing Maps REST". This should reduce the list of results enough to find the "BingMapsRESTToolkit" package. The owner of the package is bingmaps and the author is Microsoft.
+The Bing Maps REST Services Toolkit is available as a [NuGet package](https://www.nuget.org/packages/BingMapsRESTToolkit). If using Visual Studio, open the **NuGet Package Manager**, select the **Browse **tab and search for "Bing Maps REST". This will reduce the list of results enough to find the "BingMapsRESTToolkit" package. If you want to verify you have the correct package, the listed owner of the package is bingmaps and the author is Microsoft.
 
 Alternatively, if you are using the nuget command line:
 
@@ -63,7 +63,7 @@ Download the source code and add the BingMapsRESTToolkit project to your solutio
 <a name="HowToMakeARequest"></a> How to make a Request to the REST services
 ------------------------------------------
 
-The Bing Maps REST Toolkit has too key components, a service manager and a set of request classes. The [ServiceManager](https://github.com/microsoft/BingMapsRESTToolkit/wiki/API-Reference#ServiceManager) is a static class that makes it easy to asynchronously process any Bing Maps REST request which inherits from the [BaseRestReuqest](https://github.com/microsoft/BingMapsRESTToolkit/wiki/API-Reference#BaseRestRequest) class. Here is a list of the different requests classes available:
+The Bing Maps REST Toolkit has two key components, a service manager and a set of request classes. The [ServiceManager](https://github.com/microsoft/BingMapsRESTToolkit/wiki/API-Reference#ServiceManager) is a static class that makes it easy to asynchronously process any Bing Maps REST request which inherits from the [BaseRestReuqest](https://github.com/microsoft/BingMapsRESTToolkit/wiki/API-Reference#BaseRestRequest) class. Here is a list of the different requests classes available:
 
 -   [ElevationRequest Class](https://github.com/microsoft/BingMapsRESTToolkit/wiki/API-Reference#ElevationRequest)
 
